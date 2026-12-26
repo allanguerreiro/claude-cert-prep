@@ -1,6 +1,6 @@
 # Resources / Recursos
 
-Checked on 2026-12-26: links opened; content not reviewed, except the official exam guide.
+Checked on 2026-12-26: links opened; content not reviewed, except the official exam guides.
 
 - [Claude Platform docs](https://platform.claude.com/docs/en/home)
 - [Claude Code docs](https://code.claude.com/docs/en/overview)
@@ -9,6 +9,10 @@ Checked on 2026-12-26: links opened; content not reviewed, except the official e
 
 ## Official
 - [CCAR-F exam guide v1.2](https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1798161298/Claude_Certified_Architect_-_Foundations_Exam_Guide_v1.2.pdf), with 12 sample questions
+- [CCAO-F exam guide](https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1798161305/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf), with sample questions
+- [CCDV-F exam guide](https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1798161303/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf), with sample questions
+- [CCDV-P exam guide](https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1798161300/Claude_Certified_Developer-Professional_Exam_Guide.pdf), with sample questions
+- [CCAR-P exam guide](https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1798161304/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf), with sample questions
 - [Certification FAQ](https://anthropic-partners.skilljar.com/page/faq-certifications), which links the current guide of every exam
 
 ## CCAR-F by domain

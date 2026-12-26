@@ -13,7 +13,7 @@ O MVP tem banco só para o **CCAR-F**. Os outros ficam "em preparação": dá pa
 ## Fonte dos objetivos
 O guia oficial do exame. O repositório guarda só domínios, pesos e um resumo próprio, em `content/exams/<código>.md`. Os PDFs ficam em `guides/`, fora do Git.
 
-Para o CCAR-F, a fonte é o guia oficial da Anthropic, versão 1.2 (dezembro de 2026), ligado em [content/exams/CCAR-F.md](content/exams/CCAR-F.md). Cada questão indica o objetivo do guia que ela testa.
+Os cinco exames têm arquivo de domínios, cada um com o link e a versão do guia oficial; ver [content/exams/README.md](content/exams/README.md). Cada questão indica o objetivo do guia que ela testa.
 
 ## Perfil
 Idioma das explicações (pt-BR ou en), tempo por sessão (30 ou 60), dias por semana, exame ativo, data da prova (opcional).
@@ -58,6 +58,6 @@ Ambiente: VS Code com GitHub Copilot Free.
 ## Em aberto
 - Revisão das 120 questões por uma pessoa, e conferência com a documentação oficial.
 - Agrupar o simulado em 4 dos 6 cenários, como na prova.
-- Antes de criar banco para CCAO-F e CCDV-F: o repositório de terceiros informa itens com várias respostas; conferir nos guias oficiais e ajustar o formato.
+- Antes de criar banco para os outros quatro exames: os guias dizem que cada item informa quantas respostas marcar (o do CCDV-P cita múltiplas respostas), com 70 itens, 60 pontuados. Ajustar o formato das questões e do simulado.
 - Assistir aos vídeos por domínio.
 - O Copilot Free carrega Agent Skills?
