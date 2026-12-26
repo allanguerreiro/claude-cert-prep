@@ -16,4 +16,4 @@ Read `../../content/coach.md` first.
 | Record | 3 | 5 |
 
 3. Explain with a short example and one trade-off, and give the domain's link. Practise with study-bank questions, or with questions you write when there is none. Ask one, wait, then give the answer and why. Offer a hands-on lab only as optional, warning that API use can cost money.
-4. Record. Done when `log.md` has the new row with minutes as the learner reports them and every revealed id, `cards.md` has the missed points and, if this was the planned session, `next_session` is advanced.
+4. Record. Done when `log.md` has the new row with the domains studied, the minutes as the learner reports them and every revealed id, `cards.md` has the missed points and, if this was the planned session, `next_session` is advanced.

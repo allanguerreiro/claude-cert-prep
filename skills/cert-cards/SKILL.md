@@ -5,7 +5,7 @@ description: Claude exam flashcards. Use for spaced-repetition review (cartões,
 
 Read `../../content/coach.md` first.
 
-1. Take from the active exam's `cards.md` the cards due today or earlier, lowest box first, at most 20. With none due, say so.
+1. Read `study-data/profile.md` (missing: run cert-setup). Take from the active exam's `cards.md` the cards due today or earlier, lowest box first, at most 20. With none due, say so.
 2. Show one front and wait for the answer; then show the back.
 3. Correct: box +1 (max 5). Wrong: box 1.
 4. Set due from the new box: 1 = +1 day, 2 = +3, 3 = +7, 4 = +14, 5 = +30.

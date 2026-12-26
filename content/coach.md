@@ -29,7 +29,7 @@ Ready: at least 80% on the last complete reserved mock and 70% in every domain. 
 | `study-data/profile.md` | language, session_minutes, days_per_week, active_exam | setup |
 | `<exam>/exam.md` | exam_date (optional), next_session, pending mock part | setup, plan, study, mock |
 | `<exam>/plan.md` | table: session number, type (study/mock), domain | plan |
-| `<exam>/log.md` | table: date, session, type, minutes, question ids revealed | study, mock |
+| `<exam>/log.md` | table: date, session, type, domains, minutes, question ids revealed | study, mock |
 | `<exam>/results.md` | table: date, type (diagnostic/mock), question id, domain, correct | mock |
 | `<exam>/cards.md` | table: front, back, box (1-5), due (YYYY-MM-DD) | study, mock, cards |
 | `<exam>/report.md` | latest report | report |

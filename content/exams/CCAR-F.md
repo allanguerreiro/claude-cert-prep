@@ -12,6 +12,7 @@
 Customer support agent; code generation with Claude Code; multi-agent research; developer productivity tools; Claude Code in CI; structured data extraction.
 
 ## Domains and objectives
+A 20-question diagnostic takes 5, 4, 4, 4 and 3 questions, in the order below.
 
 ### Agentic Architecture & Orchestration (27%)
 - 1.1 Agent loop driven by the stop reason, with tool results kept in history.
