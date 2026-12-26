@@ -13,7 +13,7 @@ O MVP tem banco só para o **CCAR-F**. Os outros ficam "em preparação": dá pa
 ## Fonte dos objetivos
 O guia oficial do exame. O repositório guarda só domínios, pesos e um resumo próprio, em `content/exams/<código>.md`. Os PDFs ficam em `guides/`, fora do Git.
 
-Para o CCAR-F, a fonte atual é um guia de estudo de terceiros (claude-guides.com) que se declara baseado no guia oficial. Falta conferir com o documento da Anthropic.
+Para o CCAR-F, a fonte é o guia oficial da Anthropic, versão 1.2 (dezembro de 2026), ligado em [content/exams/CCAR-F.md](content/exams/CCAR-F.md). Cada questão indica o objetivo do guia que ela testa.
 
 ## Perfil
 Idioma das explicações (pt-BR ou en), tempo por sessão (30 ou 60), dias por semana, exame ativo, data da prova (opcional).
@@ -39,7 +39,7 @@ Questões originais, em Markdown: 60 no banco de estudo e 60 no simulado reserva
 
 As metas são do projeto. O resultado não reproduz a escala da prova.
 
-Formato da prova segundo a fonte atual: múltipla escolha com 4 opções, nota de 100 a 1000, aprovação com 720. A fonte não informa número de questões nem duração: o simulado de 60 questões e 2 horas é escolha do projeto.
+Formato oficial do CCAR-F: 60 questões de múltipla escolha em 120 minutos, 4 cenários sorteados de 6, nota de 100 a 1000, aprovação com 720. As questões do projeto não são agrupadas por cenário.
 
 ## Limites
 No máximo 60 minutos por dia, salvo um simulado completo feito de uma vez por escolha do aluno. Laboratórios práticos são opcionais e podem ter custo.
@@ -56,8 +56,8 @@ Ambiente: VS Code com GitHub Copilot Free.
 4. Uso por uma semana.
 
 ## Em aberto
-- Conferir domínios, pesos e formato com o guia oficial da Anthropic.
-- Termos de uso: a fonte atual não mostra licença.
 - Revisão das 120 questões por uma pessoa, e conferência com a documentação oficial.
+- Agrupar o simulado em 4 dos 6 cenários, como na prova.
+- Antes de criar banco para CCAO-F e CCDV-F: o repositório de terceiros informa itens com várias respostas; conferir nos guias oficiais e ajustar o formato.
 - Assistir aos vídeos por domínio.
 - O Copilot Free carrega Agent Skills?

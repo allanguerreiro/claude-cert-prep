@@ -3,7 +3,8 @@
 Unofficial, original questions. Not taken from the exam.
 
 ### CCARF-R-001
-Domain: Agent architecture and orchestration
+Domain: Agentic Architecture & Orchestration
+Objective: 1.1
 Q: A billing agent's loop treats any response as final unless it contains the word "searching". After a model update, many tasks end early. What is the durable fix?
 A. End the loop only after a set number of seconds
 B. Drive the loop from the response's stop reason
@@ -13,7 +14,8 @@ Answer: B
 Why: The stop reason is the structured signal; wording changes between models. Longer word lists and requested phrases stay fragile, and a timer is unrelated to completion.
 
 ### CCARF-R-002
-Domain: Agent architecture and orchestration
+Domain: Agentic Architecture & Orchestration
+Objective: 1.1
 Q: A tool execution in an agent loop throws an exception. What should the program send back to the model?
 A. Nothing at all, and simply call the model again with the history as it was before the tool call
 B. A tool result for that call marked as an error, with what failed, so the model can decide what to do
@@ -23,7 +25,8 @@ Answer: B
 Why: The call needs a matching result, and an informative error lets the model adapt. Omitting it leaves an unanswered call, reporting success is false, and blind repetition may loop on a permanent failure.
 
 ### CCARF-R-003
-Domain: Agent architecture and orchestration
+Domain: Agentic Architecture & Orchestration
+Objective: 1.1
 Q: A team hard-codes the sequence "lookup customer, lookup order, refund" for every ticket, and questions about delivery dates trigger refund logic. What design is more appropriate?
 A. Add another hard-coded branch for every kind of sentence that a customer could possibly write
 B. Run the same sequence and discard unwanted results
@@ -33,7 +36,8 @@ Answer: C
 Why: Model-driven decisions handle varied requests, and gates protect critical rules. Exhaustive branching is unmaintainable, removing refunds breaks the service and discarding results still executes actions.
 
 ### CCARF-R-004
-Domain: Agent architecture and orchestration
+Domain: Agentic Architecture & Orchestration
+Objective: 1.2
 Q: In a multi-agent system, subagents send messages directly to each other. Failures are hard to trace and errors are handled differently in each. What change addresses this?
 A. Route communication through a coordinator that handles errors and collects results
 B. Let each subagent keep a detailed private log of its failures inside its own context window
@@ -43,7 +47,8 @@ Answer: A
 Why: A hub gives one place for observability and error handling. Identical prompts or private context do not reveal the flow, and more agents add more paths.
 
 ### CCARF-R-005
-Domain: Agent architecture and orchestration
+Domain: Agentic Architecture & Orchestration
+Objective: 1.2
 Q: Two research subagents return nearly the same articles. What should the coordinator improve?
 A. Give each a distinct scope, such as different subtopics or source types
 B. Deduplicate by asking the synthesis to ignore repeated articles and keep the prompts
@@ -53,7 +58,8 @@ Answer: A
 Why: Partitioning the work prevents duplication at the source. Sequential identical prompts repeat it, later deduplication still pays for it and more results add more overlap.
 
 ### CCARF-R-006
-Domain: Agent architecture and orchestration
+Domain: Agentic Architecture & Orchestration
+Objective: 1.3
 Q: A coordinator built with the Agent SDK is configured with subagent definitions but never delegates. Its allowed tools list only its data tools. What is missing?
 A. The coordinator needs its own second copy of each data tool before it can hand work to others
 B. Each subagent definition must include a fixed order number
@@ -63,7 +69,8 @@ Answer: C
 Why: Spawning is itself a tool that has to be allowed. Shared prompts, duplicate tools and ordering numbers do not enable delegation.
 
 ### CCARF-R-007
-Domain: Agent architecture and orchestration
+Domain: Agentic Architecture & Orchestration
+Objective: 1.3
 Q: A subagent receives findings as one paragraph that mixes claims, URLs and dates, and it later attributes claims to the wrong sources. How should context be passed?
 A. As a shorter paragraph without the URLs
 B. In a structured form that keeps each claim with its source and date
@@ -73,7 +80,8 @@ Answer: B
 Why: Separating content from metadata while keeping them linked preserves attribution. Removing URLs loses it, raw pages lose the analysis and splitting sentences does not add structure.
 
 ### CCARF-R-008
-Domain: Agent architecture and orchestration
+Domain: Agentic Architecture & Orchestration
+Objective: 1.5
 Q: Company policy forbids refunds above a threshold without manager approval. Which implementation guarantees it?
 A. A hook that checks the amount before the tool runs, denies large ones and points to escalation
 B. A post-tool-use hook that logs large refunds for later audit
@@ -83,7 +91,8 @@ Answer: A
 Why: Only a check before execution prevents the action. Prompts and optional checks are probabilistic, and logging afterwards records the violation without stopping it.
 
 ### CCARF-R-009
-Domain: Agent architecture and orchestration
+Domain: Agentic Architecture & Orchestration
+Objective: 1.4
 Q: An agent should be allowed to close an account only after an identity check has succeeded in the same conversation. Which precondition is sound?
 A. Trusting the customer's statement that they were verified earlier
 B. A prompt asking the model to keep track of whether it has already verified this customer
@@ -93,7 +102,8 @@ Answer: D
 Why: State held and checked by code is deterministic. Memory in the prompt, tool order and customer claims are not proof.
 
 ### CCARF-R-010
-Domain: Agent architecture and orchestration
+Domain: Agentic Architecture & Orchestration
+Objective: 1.6
 Q: Before modifying an unfamiliar payments codebase, an agent is asked to "improve reliability". What should the first step be?
 A. Add retries to every function
 B. Start one subagent per file and let each change whatever it considers unreliable in that file
@@ -103,7 +113,8 @@ Answer: C
 Why: Open-ended work starts with understanding and priorities. The others change code before knowing what matters.
 
 ### CCARF-R-011
-Domain: Agent architecture and orchestration
+Domain: Agentic Architecture & Orchestration
+Objective: 1.6
 Q: A document pipeline always does the same stages: read metadata, extract fields, validate, enrich. Why is a fixed chain preferable to letting an agent plan each run?
 A. Agents cannot call more than one tool in a run
 B. A chain needs no validation
@@ -113,7 +124,8 @@ Answer: D
 Why: Use adaptive decomposition only when the path depends on discoveries. Agents can call many tools, validation is still needed and starving stages is not a benefit.
 
 ### CCARF-R-012
-Domain: Agent architecture and orchestration
+Domain: Agentic Architecture & Orchestration
+Objective: 1.6
 Q: An agent finds, midway through adding tests, that a module calls an external payment API. What does adaptive decomposition mean here?
 A. Restart the investigation and forget what was learned
 B. Continue with the original list of subtasks and let the new tests call the real payment API
@@ -123,7 +135,8 @@ Answer: D
 Why: Plans change with findings. Ignoring the dependency risks real calls, one dependency does not end the task and discarding knowledge wastes work.
 
 ### CCARF-R-013
-Domain: Agent architecture and orchestration
+Domain: Agentic Architecture & Orchestration
+Objective: 1.7
 Q: A developer wants to keep the current investigation intact while trying a risky alternative that may pollute the context with a long dead end. What should they do?
 A. Fork the session and explore the alternative in the branch
 B. Close the session and start over
@@ -133,7 +146,8 @@ Answer: A
 Why: A fork isolates the experiment. A request to forget does not remove history, starting over loses the investigation and the model cannot delete its own context.
 
 ### CCARF-R-014
-Domain: Agent architecture and orchestration
+Domain: Agentic Architecture & Orchestration
+Objective: 1.7
 Q: A named session from two weeks ago holds old test output and file contents, and much has changed. What is the most reliable way to continue the work?
 A. Resume it and rely on the old output as current
 B. Resume it and run every earlier command again in the same order before doing anything new
@@ -143,7 +157,8 @@ Answer: D
 Why: A clean start with curated facts avoids stale data. Relying on or replaying old results is error-prone, and a fork copies the same stale context.
 
 ### CCARF-R-015
-Domain: Agent architecture and orchestration
+Domain: Agentic Architecture & Orchestration
+Objective: 1.4
 Q: A request mixes a password reset, which the agent can do, with a complaint about a legal matter, which policy assigns to humans. What is the best handling?
 A. Escalate both and do nothing else
 B. Handle the reset and ignore the complaint
@@ -153,7 +168,8 @@ Answer: C
 Why: Each item is treated by its own rule. Escalating everything delays easy help, giving legal opinions breaks policy and ignoring an issue fails the customer.
 
 ### CCARF-R-016
-Domain: Tool design and MCP integration
+Domain: Tool Design & MCP Integration
+Objective: 2.1
 Q: Two tools, analyze_content and analyze_document, have nearly identical descriptions, and the agent confuses them. One is meant only for web search results. What change is best?
 A. Rename and redescribe it around web results, stating its inputs, outputs and limits
 B. Keep both and tell the agent to pick either
@@ -163,7 +179,8 @@ Answer: A
 Why: Clear names and contracts remove the overlap. "Either" keeps the bug, no description is worse and a router tool adds another choice.
 
 ### CCARF-R-017
-Domain: Tool design and MCP integration
+Domain: Tool Design & MCP Integration
+Objective: 2.1
 Q: After adding "always verify the customer before anything else" to the system prompt, the agent calls get_customer even for questions about opening hours. What explains it?
 A. The wording created a strong association that triggers the tool when it is not needed
 B. The model is unable to answer any question without first calling at least one of its tools
@@ -173,7 +190,8 @@ Answer: A
 Why: Prompt wording can steer tool use unintentionally. The tool is clearly being used, tool calls are optional by default and nothing suggests hours are customer data.
 
 ### CCARF-R-018
-Domain: Tool design and MCP integration
+Domain: Tool Design & MCP Integration
+Objective: 2.2
 Q: A search tool finds no orders for a valid customer. How should it respond?
 A. A successful result with an empty list
 B. An error saying "search failed"
@@ -183,7 +201,8 @@ Answer: A
 Why: No matches is a valid answer. Reporting it as an error makes the agent retry or escalate for nothing.
 
 ### CCARF-R-019
-Domain: Tool design and MCP integration
+Domain: Tool Design & MCP Integration
+Objective: 2.2
 Q: A subagent hits a brief network timeout calling a tool. What is the recommended handling?
 A. Retry locally a limited number of times, then report to the coordinator with what was attempted
 B. Abort the entire workflow at once
@@ -193,7 +212,8 @@ Answer: A
 Why: Local recovery handles transient faults without noise, and bounded retries end in an informative report. The others waste resources, lose work or hide the failure.
 
 ### CCARF-R-020
-Domain: Tool design and MCP integration
+Domain: Tool Design & MCP Integration
+Objective: 2.2
 Q: A tool receives a date as "next Friday" although it needs YYYY-MM-DD. Which error response helps the agent most?
 A. A business error saying the operation is forbidden
 B. A validation error naming the field, the expected format and that the call can be corrected
@@ -203,17 +223,19 @@ Answer: B
 Why: The agent can fix its input if told what is wrong. A vague message gives no clue, waiting does not fix format and the operation is not forbidden.
 
 ### CCARF-R-021
-Domain: Tool design and MCP integration
-Q: A synthesis agent needs to confirm single facts often, and every check goes back through the coordinator, adding much latency. What is a reasonable design?
-A. Give it every search tool the other agents have
-B. Give it one narrowly scoped fact-check tool, keeping full research with the search agents
-C. Stop checking facts to save time
-D. Remove the synthesis agent and have the coordinator do all the writing and checking itself
+Domain: Tool Design & MCP Integration
+Objective: 2.5
+Q: You must find every use of a function that a wrapper module re-exports under two other names. Which approach is most complete?
+A. Grep once for the original function name and treat the matches as the full list of uses
+B. Identify all the exported names in the wrapper first, then Grep the codebase for each of them
+C. Glob for files whose names contain the function name and read each of those files
+D. Read every file in the repository from the top until no new uses seem to appear
 Answer: B
-Why: A limited cross-role tool covers the frequent simple need. All tools invite misuse, dropping checks harms reliability and overloading the coordinator loses the separation.
+Why: Aliases hide uses from a single search. Glob matches names of files, not calls, and reading everything exhausts context without a clear stopping point.
 
 ### CCARF-R-022
-Domain: Tool design and MCP integration
+Domain: Tool Design & MCP Integration
+Objective: 2.3
 Q: A service expects structured data from one of several extraction tools, but sometimes the model answers in plain text. With a model that supports it, which setting fixes this while letting the model pick the tool?
 A. Tool choice "any"
 B. Tool choice "auto"
@@ -223,7 +245,8 @@ Answer: A
 Why: "any" requires a tool call and leaves the selection open. "auto" allows text, "none" forbids tools and forcing a name removes the choice.
 
 ### CCARF-R-023
-Domain: Tool design and MCP integration
+Domain: Tool Design & MCP Integration
+Objective: 2.4
 Q: A developer wants to try an experimental MCP server without affecting teammates. Where should it be configured?
 A. In the project's CLAUDE.md, with a note saying that the server is only experimental
 B. In the project's .mcp.json
@@ -233,7 +256,8 @@ Answer: C
 Why: User scope is personal. Project files and CI affect others, and CLAUDE.md does not configure servers.
 
 ### CCARF-R-024
-Domain: Tool design and MCP integration
+Domain: Tool Design & MCP Integration
+Objective: 2.4
 Q: Several MCP servers are connected, and the agent prefers the built-in Grep over a richer code-search tool from one server. What is the likely remedy?
 A. Shorten the MCP tool's description to a single word
 B. Improve the MCP tool's description to state what it offers that Grep cannot
@@ -243,7 +267,8 @@ Answer: B
 Why: The model chooses by description. Removing built-ins is not needed or sensible, a duplicate connection adds noise and a shorter description gives less reason to choose it.
 
 ### CCARF-R-025
-Domain: Tool design and MCP integration
+Domain: Tool Design & MCP Integration
+Objective: 2.5
 Q: To find all files whose names end in .test.tsx anywhere in the project, which built-in tool is the direct choice?
 A. Read on the root folder
 B. Glob with a matching pattern
@@ -253,7 +278,8 @@ Answer: B
 Why: Glob matches paths by pattern. Grep searches contents, Read opens files and Edit changes them.
 
 ### CCARF-R-026
-Domain: Tool design and MCP integration
+Domain: Tool Design & MCP Integration
+Objective: 2.5
 Q: An agent must understand how a feature works in a large repository. Which strategy uses context best?
 A. Run the application and guess from its output
 B. Search for entry points, read the relevant files, then follow their imports and callers
@@ -263,7 +289,8 @@ Answer: B
 Why: Incremental discovery loads what matters. Reading everything exhausts context, and names or output alone do not show how code works.
 
 ### CCARF-R-027
-Domain: Claude Code configuration and workflows
+Domain: Claude Code Configuration & Workflows
+Objective: 3.1
 Q: A root CLAUDE.md has grown to hundreds of lines covering testing, APIs and deployment, and is hard to maintain. What is a good reorganisation?
 A. Turn every line into its own slash command
 B. Move it to each developer's home folder
@@ -273,7 +300,8 @@ Answer: D
 Why: Modular topic files are easier to maintain. Deleting loses conventions, home folders stop sharing and commands are not how standing rules load.
 
 ### CCARF-R-028
-Domain: Claude Code configuration and workflows
+Domain: Claude Code Configuration & Workflows
+Objective: 3.1
 Q: In a monorepo, each package's CLAUDE.md should include only the standards that apply to it, without copying text. What helps?
 A. Import the needed standard files with the @path syntax
 B. Keep every standard in one root file and tell Claude which sections to skip in each package
@@ -283,7 +311,8 @@ Answer: A
 Why: Imports reuse one source selectively. Copies drift, a monolith loads everything and an external page is not loaded.
 
 ### CCARF-R-029
-Domain: Claude Code configuration and workflows
+Domain: Claude Code Configuration & Workflows
+Objective: 3.3
 Q: Terraform files live in several directories and need special conventions that should not load when editing other code. What should be written?
 A. A user-level CLAUDE.md on the infrastructure lead's machine
 B. A directory CLAUDE.md in the repository root
@@ -293,7 +322,8 @@ Answer: C
 Why: Path frontmatter loads the rule only for matching files. A root file loads always, a README is not an instruction file and a user file is not shared.
 
 ### CCARF-R-030
-Domain: Claude Code configuration and workflows
+Domain: Claude Code Configuration & Workflows
+Objective: 3.2
 Q: A developer likes a team skill but wants a stricter personal variant without affecting colleagues. What should they do?
 A. Edit the shared skill and commit the change
 B. Create it under ~/.claude/skills/ with a different name
@@ -303,7 +333,8 @@ Answer: B
 Why: A personal skill with its own name stays private and distinct. Editing shared files affects others or diverges the clone, and CLAUDE.md is shared too.
 
 ### CCARF-R-031
-Domain: Claude Code configuration and workflows
+Domain: Claude Code Configuration & Workflows
+Objective: 3.2
 Q: A team wants developers who type their custom skill without arguments to see what input it expects. Which frontmatter field is for that?
 A. context
 B. allowed-tools
@@ -313,7 +344,8 @@ Answer: D
 Why: argument-hint shows the expected argument. context controls where the skill runs, allowed-tools concerns tool permission and paths scopes when something applies.
 
 ### CCARF-R-032
-Domain: Claude Code configuration and workflows
+Domain: Claude Code Configuration & Workflows
+Objective: 3.1
 Q: Settings allow "Bash(git *)" and deny "Bash(git push *)". Claude tries to push. What happens?
 A. It runs, because the allow rule appears broader
 B. The result depends on the order in which the two rules happen to be typed in the settings
@@ -323,7 +355,8 @@ Answer: C
 Why: Deny is checked first. Breadth and typing order do not let an allow override a matching deny.
 
 ### CCARF-R-033
-Domain: Claude Code configuration and workflows
+Domain: Claude Code Configuration & Workflows
+Objective: 3.4
 Q: A migration to a new library affects more than forty files, and the developer is worried that exploration output will exhaust the context. What combination is sensible?
 A. Editing files one by one with no plan, compacting after each
 B. Reading every one of the affected files into the main session and only then writing the plan
@@ -333,7 +366,8 @@ Answer: D
 Why: Planning covers the design risk and delegation protects context. Jumping in risks rework, loading everything exhausts context and editing blind gives no overall design.
 
 ### CCARF-R-034
-Domain: Claude Code configuration and workflows
+Domain: Claude Code Configuration & Workflows
+Objective: 3.5
 Q: Claude's implementation of a parser keeps failing edge cases. What iteration method gives it the clearest signal?
 A. Say "it still does not work"
 B. Ask for a completely different implementation each time until one happens to pass
@@ -343,7 +377,8 @@ Answer: C
 Why: Failing tests are concrete and repeatable. A vague complaint, random rewrites and self-assessment do not say what is wrong.
 
 ### CCARF-R-035
-Domain: Claude Code configuration and workflows
+Domain: Claude Code Configuration & Workflows
+Objective: 3.5
 Q: Three problems in a generated function interact: fixing one changes what the right fix for the others is. How should they be reported?
 A. Only the most visible one
 B. One at a time, waiting for each fix
@@ -353,7 +388,8 @@ Answer: C
 Why: Interdependent problems are best solved with the whole picture. Sequential or separate fixes undo each other, and reporting one leaves the rest.
 
 ### CCARF-R-036
-Domain: Claude Code configuration and workflows
+Domain: Claude Code Configuration & Workflows
+Objective: 3.6
 Q: Automated reviews after each push keep repeating comments already posted. What should the pipeline provide?
 A. The earlier findings, asking to report only new or still unresolved ones
 B. The same prompt run in a fresh session with no history
@@ -363,17 +399,19 @@ Answer: A
 Why: Knowing what was reported prevents duplicates. Removing files hides issues, a vague request drops good findings and a blank session repeats everything.
 
 ### CCARF-R-037
-Domain: Claude Code configuration and workflows
-Q: Claude Code generates tests in CI that duplicate existing ones and ignore the team's fixtures. What helps most?
-A. Run the test generation twice on the same input and keep only the result of the second run
-B. Include the existing tests in context and document testing standards and fixtures in CLAUDE.md
-C. Generate more tests and delete duplicates by hand
-D. Forbid the use of fixtures
+Domain: Claude Code Configuration & Workflows
+Objective: 3.6
+Q: Automated code review flags generated files that the team never wants reviewed, while the same rules should not affect everyday coding sessions. Where should the instruction go?
+A. In a comment at the top of each of the generated files
+B. In REVIEW.md, which holds instructions used for code review only
+C. In CLAUDE.md, which every session in the repository loads
+D. In a developer's ~/.claude/CLAUDE.md on their own machine
 Answer: B
-Why: The model needs to see what exists and what is expected. The other options do not give it that information.
+Why: REVIEW.md scopes what review flags and skips. CLAUDE.md affects all work, a user file is not shared and comments are not configuration.
 
 ### CCARF-R-038
-Domain: Claude Code configuration and workflows
+Domain: Claude Code Configuration & Workflows
+Objective: 3.6
 Q: An unattended review job must not run indefinitely or exceed a spending amount. Which options bound it?
 A. --system-prompt and --append-system-prompt
 B. --max-turns and --max-budget-usd
@@ -383,7 +421,8 @@ Answer: B
 Why: The first pair limits turns and spend. The others manage sessions, output shape and prompts.
 
 ### CCARF-R-039
-Domain: Prompt engineering and structured output
+Domain: Prompt Engineering & Structured Output
+Objective: 4.1
 Q: A prompt asks Claude to "check that comments are accurate" and results are erratic. Which rewrite is strongest?
 A. Check comments like a senior engineer would
 B. Flag comments that you are sure are wrong
@@ -393,7 +432,8 @@ Answer: D
 Why: An explicit, testable criterion narrows the judgement. Care, certainty and personas leave "accurate" undefined.
 
 ### CCARF-R-040
-Domain: Prompt engineering and structured output
+Domain: Prompt Engineering & Structured Output
+Objective: 4.1
 Q: A reviewer labels similar bugs "critical" one day and "low" the next. What makes severity consistent?
 A. A definition of each level with a concrete code example
 B. Telling the model to be consistent
@@ -403,7 +443,8 @@ Answer: A
 Why: Shared definitions and examples anchor the scale. Fewer or more levels without meaning, and a plea for consistency, do not.
 
 ### CCARF-R-041
-Domain: Prompt engineering and structured output
+Domain: Prompt Engineering & Structured Output
+Objective: 4.2
 Q: An agent mishandles ambiguous requests such as "my order is broken": sometimes it escalates, sometimes it refunds. What should the prompt include?
 A. Every past support transcript the company has, so the model can find similar cases itself
 B. A list of fifty forbidden words
@@ -413,7 +454,8 @@ Answer: C
 Why: Targeted examples with reasoning teach how to decide. Word lists and "good judgement" do not, and dumping transcripts floods context without a clear lesson.
 
 ### CCARF-R-042
-Domain: Prompt engineering and structured output
+Domain: Prompt Engineering & Structured Output
+Objective: 4.3
 Q: A downstream program crashes because the model sometimes adds a sentence before the JSON. What is the most dependable solution?
 A. Add a script that strips whatever text appears before the first opening brace of the reply
 B. Define a tool or output format with a JSON schema and read the structured result
@@ -423,7 +465,8 @@ Answer: B
 Why: Schema-based output removes the free-text path. Emphasis is probabilistic, stripping breaks on braces in prose and apologies are still extra text.
 
 ### CCARF-R-043
-Domain: Prompt engineering and structured output
+Domain: Prompt Engineering & Structured Output
+Objective: 4.3
 Q: An extraction schema must record monetary values and dates in one consistent form, and sources write them in many ways. Besides the schema, what should the prompt give?
 A. A larger list of required fields
 B. No instruction, because a strict schema normalises meaning
@@ -433,7 +476,8 @@ Answer: D
 Why: Schemas fix types, not conventions. Copying raw text into numeric fields fails, strictness does not normalise meaning and more required fields are unrelated.
 
 ### CCARF-R-044
-Domain: Prompt engineering and structured output
+Domain: Prompt Engineering & Structured Output
+Objective: 4.4
 Q: An invoice states a total of 150 while its lines add to 145. How can the output be designed to surface this?
 A. Extract both the stated total and the computed total, with a flag when they differ
 B. Adjust whichever line item is least legible so that the sum matches the stated total
@@ -443,7 +487,8 @@ Answer: A
 Why: Recording both preserves evidence of the conflict. Choosing one hides it and altering lines falsifies data.
 
 ### CCARF-R-045
-Domain: Prompt engineering and structured output
+Domain: Prompt Engineering & Structured Output
+Objective: 4.4
 Q: A team wants to learn why developers dismiss some automated findings. What should each finding record?
 A. The code pattern that triggered it
 B. Only the file name
@@ -453,7 +498,8 @@ Answer: A
 Why: Tracking the trigger pattern lets dismissals be grouped and criteria fixed. File names, timestamps and prose are hard to aggregate by cause.
 
 ### CCARF-R-046
-Domain: Prompt engineering and structured output
+Domain: Prompt Engineering & Structured Output
+Objective: 4.5
 Q: A report on technical debt is needed every Monday morning from thousands of files, and cost matters. Which processing choice fits?
 A. Batches submitted one hour before the deadline
 B. Synchronous requests sent one file at a time, starting early on each Monday morning
@@ -463,7 +509,8 @@ Answer: D
 Why: The work is not urgent and batches are cheaper, but may take up to 24 hours. Morning synchronous calls cost more, one request cannot hold thousands of files and one hour is not a safe margin.
 
 ### CCARF-R-047
-Domain: Prompt engineering and structured output
+Domain: Prompt Engineering & Structured Output
+Objective: 4.5
 Q: Results must be ready 30 hours after documents arrive, and a batch can take up to 24 hours. What is the longest a document may wait before being submitted?
 A. 24 hours
 B. 12 hours
@@ -473,7 +520,8 @@ Answer: C
 Why: 30 minus 24 leaves 6 hours of waiting. Longer waits can miss the deadline.
 
 ### CCARF-R-048
-Domain: Prompt engineering and structured output
+Domain: Prompt Engineering & Structured Output
+Objective: 4.5
 Q: Before sending 100,000 documents to batch extraction with a new prompt, what is the prudent step?
 A. Send everything and fix the prompt if results are bad
 B. Split the job into ten batches with ten different prompts
@@ -483,7 +531,8 @@ Answer: D
 Why: A representative sample finds problems cheaply. A full run risks paying twice, one easy case proves little and mixed prompts give inconsistent data.
 
 ### CCARF-R-049
-Domain: Prompt engineering and structured output
+Domain: Prompt Engineering & Structured Output
+Objective: 4.6
 Q: A research tool must generate SQL and also have it reviewed for subtle errors. Which arrangement gives the more critical review?
 A. The same conversation with extended thinking turned on
 B. A second instance that receives the query and requirements but not the generation reasoning
@@ -493,27 +542,30 @@ Answer: B
 Why: An independent reviewer is not anchored on the author's reasoning. The other options keep the same context.
 
 ### CCARF-R-050
-Domain: Context management and reliability
-Q: An application sends only the latest user message to the API, and the assistant forgets what was agreed two turns ago. What is the cause?
-A. The system prompt overrides conversation memory
-B. The context window is too small for two turns
-C. The model discards earlier turns after a fixed number of seconds of inactivity
-D. The API is stateless, so earlier turns must be sent with each request
+Domain: Context Management & Reliability
+Objective: 5.1
+Q: An agent connected to many MCP servers reaches its context limit after only a few turns, although messages and results are short. What is a likely cause?
+A. Short messages are expanded by the API before they are counted against the window
+B. The model stores every earlier session and reloads it at the start of each new one
+C. MCP tools keep their results in the window even when they were never called
+D. The definitions of all the tools, sent with every request, take up much of the window
 Answer: D
-Why: Each request is independent. Two turns do not fill a window, a system prompt does not erase history it never received and there is no timer.
+Why: Names, descriptions and schemas consume context on each request, so expose only what the task needs. The other mechanisms do not exist.
 
 ### CCARF-R-051
-Domain: Context management and reliability
-Q: A research pipeline passes each subagent's full page dumps to the synthesis step, which runs out of context. What should subagents return?
-A. Only a sentence saying the work is done
-B. The same dumps in a different order
-C. Longer dumps so nothing is lost
-D. Structured key findings with sources and dates
+Domain: Context Management & Reliability
+Objective: 5.5
+Q: An extraction model reports 0.9 confidence on fields that are wrong far more often than one time in ten. Before using confidence to skip human review, what should be done?
+A. Ask the model in the prompt to be more honest about how confident it really is
+B. Average the confidence of all the fields and use one threshold for each document
+C. Raise the threshold to 0.99 for all fields and skip review for everything above it
+D. Calibrate the review thresholds for each field against a labelled validation set
 Answer: D
-Why: Compact structured results keep what synthesis needs, including provenance. The others are too large or too empty.
+Why: Raw scores are not probabilities until checked against labels. A higher guess, a plea or an average does not measure real error rates.
 
 ### CCARF-R-052
-Domain: Context management and reliability
+Domain: Context Management & Reliability
+Objective: 5.2
 Q: An agent's instructions say to escalate whenever the customer sounds angry. Simple cases flood the human queue while complex calm ones are missed. What criteria are better?
 A. A higher threshold of anger from sentiment analysis before any conversation is escalated
 B. The length of the first message
@@ -523,7 +575,8 @@ Answer: D
 Why: Mood, self-confidence and length do not measure case complexity; the listed triggers do.
 
 ### CCARF-R-053
-Domain: Context management and reliability
+Domain: Context Management & Reliability
+Objective: 5.2
 Q: A customer is upset about quality but has not asked for a person, and a replacement is within the agent's authority. What should the agent do first?
 A. Offer the replacement right away without acknowledging the complaint, then close the ticket
 B. Escalate immediately because the customer is upset
@@ -533,17 +586,19 @@ Answer: C
 Why: Dissatisfaction is not a request for a human. Solve within authority, and respect the request if it comes.
 
 ### CCARF-R-054
-Domain: Context management and reliability
-Q: A search subagent fails partway through. Which report lets the coordinator recover best?
-A. A short and uniform message saying "search unavailable", so the coordinator is not flooded
-B. The failure type, what was attempted, partial results and possible alternatives
-C. The partial results presented as complete
-D. A raised exception that ends the whole workflow
+Domain: Context Management & Reliability
+Objective: 5.6
+Q: A synthesis agent turns quarterly revenue figures, news events and technical findings into flowing paragraphs, and readers cannot compare the numbers. What should the instructions say?
+A. Convert every finding of every type into bullet points of the same maximum length
+B. Render each content type suitably, such as tables for financial figures and prose for news
+C. Remove the figures from the report and link to the original documents instead
+D. Write longer paragraphs that repeat each number with more surrounding context
 Answer: B
-Why: Rich context supports a decision. Generic messages hide it, presenting partial as complete misleads and aborting discards good work.
+Why: Format should follow content. Uniform bullets or longer prose keep comparison hard, and removing figures loses the substance.
 
 ### CCARF-R-055
-Domain: Context management and reliability
+Domain: Context Management & Reliability
+Objective: 5.3
 Q: One of four research areas could not be covered because a source was down. How should the final report treat it?
 A. Omit the area without mentioning it
 B. Fill the missing area from the model's general knowledge so that the report reads as complete
@@ -553,7 +608,8 @@ Answer: C
 Why: Coverage notes keep the report useful and honest. Silent omission or filling misleads, and delivering nothing wastes the other three areas.
 
 ### CCARF-R-056
-Domain: Context management and reliability
+Domain: Context Management & Reliability
+Objective: 5.6
 Q: Two credible sources give different market shares, 12% from March and 8% from July, using different methods. What should the synthesis do?
 A. Report both with source, date and method, and mark the disagreement
 B. Keep only the more recent figure, since newer data should always replace older data
@@ -563,7 +619,8 @@ Answer: A
 Why: Preserving attribution lets the reader judge. Averaging invents a figure and choosing one hides a conflict.
 
 ### CCARF-R-057
-Domain: Context management and reliability
+Domain: Context Management & Reliability
+Objective: 5.4
 Q: A long refactoring session is filling with verbose command output, and the developer wants to keep working in it. Which action helps, and what is the risk?
 A. Compact the conversation, which keeps every number exactly
 B. Delete old commits from the repository's history so that there is less context for the session to carry
@@ -573,7 +630,8 @@ Answer: C
 Why: /compact summarises, so precision can be lost. It is not exact, output does not vanish harmlessly and repository history is not context.
 
 ### CCARF-R-058
-Domain: Context management and reliability
+Domain: Context Management & Reliability
+Objective: 5.4
 Q: A multi-agent job that takes hours may crash. What makes it resumable?
 A. Asking the model to remember the progress
 B. Restarting the whole job from zero with the same prompts and hoping it does not crash again
@@ -583,17 +641,19 @@ Answer: D
 Why: Persisted state survives a crash. Context and model memory are lost with the process, and restarting repeats the work.
 
 ### CCARF-R-059
-Domain: Agent architecture and orchestration
-Q: A support agent handles one customer across several requests. It looks up an order, then asks for the same order again two steps later as if it had never seen it. The tool itself works. What should be checked first?
-A. That the loop has a high enough iteration cap to let the model finish the whole set of requests
-B. That every tool call and its result are kept in the messages sent on each following request
-C. That the tool is listed first among the definitions, so the model notices it was already used
-D. That the system prompt tells the model to remember each lookup for the rest of the conversation
+Domain: Agentic Architecture & Orchestration
+Objective: 1.5
+Q: A support agent must send any refund over the limit to a person. A hook already blocks the call, but the agent then tells the customer the refund is impossible. What should the hook do?
+A. End the whole session as soon as a large refund is attempted
+B. Return a reason that directs the agent to the human escalation path
+C. Silently return success so that the conversation is not interrupted
+D. Lower the refund to the limit and let the call go through unnoticed
 Answer: B
-Why: The model only knows what the request contains, so dropped results look like work never done. Tool order and a prompt to remember cannot restore missing data, and an iteration cap does not affect what is sent.
+Why: Blocking should redirect to the right workflow. Faking success lies, changing the amount acts without approval and ending the session abandons the customer.
 
 ### CCARF-R-060
-Domain: Prompt engineering and structured output
+Domain: Prompt Engineering & Structured Output
+Objective: 4.3
 Q: An extraction schema requires a "warranty_months" number. Many product sheets do not mention a warranty, and the results show 12 for most of them. What is the right correction?
 A. Set 12 as the documented default, since it is the most common warranty period
 B. Add few-shot examples in which every product sheet states a warranty period
