@@ -1,0 +1,7 @@
+{
+  "name": "claude-cert-prep",
+  "version": "0.2.0",
+  "description": "Unofficial study coach for Claude certification exams.",
+  "author": { "name": "Allan Guerreiro Carneiro" },
+  "license": "MIT"
+}
