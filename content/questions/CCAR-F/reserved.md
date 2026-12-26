@@ -12,6 +12,10 @@ C. Add more trigger words to the list
 D. Ask the model in the system prompt to always write "searching" before tools
 Answer: B
 Why: The stop reason is the structured signal; wording changes between models. Longer word lists and requested phrases stay fragile, and a timer is unrelated to completion.
+Source: https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons, section "Quick reference"
+Support: direct
+Checked: 2026-12-26
+Status: ai-checked
 
 ### CCARF-R-002
 Domain: Agentic Architecture & Orchestration
@@ -23,6 +27,10 @@ C. A new user message saying everything went fine
 D. The same tool call repeated by the program until it works
 Answer: B
 Why: The call needs a matching result, and an informative error lets the model adapt. Omitting it leaves an unanswered call, reporting success is false, and blind repetition may loop on a permanent failure.
+Source: https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls, section "Handling errors with is_error"
+Support: direct
+Checked: 2026-12-26
+Status: ai-checked
 
 ### CCARF-R-003
 Domain: Agentic Architecture & Orchestration
@@ -34,6 +42,10 @@ C. Let the model choose tools from context, keeping code gates only for rules th
 D. Remove the refund tool from the system
 Answer: C
 Why: Model-driven decisions handle varied requests, and gates protect critical rules. Exhaustive branching is unmaintainable, removing refunds breaks the service and discarding results still executes actions.
+Source: https://www.anthropic.com/research/building-effective-agents, section "When (and when not) to use agents"
+Support: direct
+Checked: 2026-12-26
+Status: ai-checked
 
 ### CCARF-R-004
 Domain: Agentic Architecture & Orchestration
@@ -45,6 +57,10 @@ C. Add more subagents to cross-check the others
 D. Give every subagent the same system prompt
 Answer: A
 Why: A hub gives one place for observability and error handling. Identical prompts or private context do not reveal the flow, and more agents add more paths.
+Source: https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1798161298/Claude_Certified_Architect_-_Foundations_Exam_Guide_v1.2.pdf, task statement 1.2
+Support: exam-guide
+Checked: 2026-12-26
+Status: ai-checked
 
 ### CCARF-R-005
 Domain: Agentic Architecture & Orchestration
@@ -56,17 +72,25 @@ C. Run them one after the other with identical prompts
 D. Increase how many results each returns
 Answer: A
 Why: Partitioning the work prevents duplication at the source. Sequential identical prompts repeat it, later deduplication still pays for it and more results add more overlap.
+Source: https://www.anthropic.com/engineering/built-multi-agent-research-system, section "Prompt engineering and evaluations for research agents"
+Support: direct
+Checked: 2026-12-26
+Status: ai-checked
 
 ### CCARF-R-006
 Domain: Agentic Architecture & Orchestration
 Objective: 1.3
-Q: A coordinator built with the Agent SDK is configured with subagent definitions but never delegates. Its allowed tools list only its data tools. What is missing?
+Q: A coordinator built with the Agent SDK is configured with subagent definitions but never delegates. Its `tools` option, which limits which built-in tools are available, lists only Read and Grep. What is missing?
 A. The coordinator needs its own second copy of each data tool before it can hand work to others
 B. Each subagent definition must include a fixed order number
-C. The tool that spawns subagents must be among the allowed tools
+C. The tool that spawns subagents must be among the available tools
 D. The subagents must share the coordinator's system prompt
 Answer: C
-Why: Spawning is itself a tool that has to be allowed. Shared prompts, duplicate tools and ordering numbers do not enable delegation.
+Why: Spawning is itself a tool (Agent, called Task in the exam guide) that must be available. Listing it in allowedTools only auto-approves it. Shared prompts, duplicate tools and ordering numbers do not enable delegation.
+Source: https://code.claude.com/docs/en/agent-sdk/custom-tools, section "Configure allowed tools"
+Support: direct
+Checked: 2026-12-26
+Status: ai-checked
 
 ### CCARF-R-007
 Domain: Agentic Architecture & Orchestration
@@ -78,6 +102,10 @@ C. As the complete raw web pages only, leaving out the findings extracted from t
 D. In several messages, one sentence in each
 Answer: B
 Why: Separating content from metadata while keeping them linked preserves attribution. Removing URLs loses it, raw pages lose the analysis and splitting sentences does not add structure.
+Source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices, section "Long context prompting"
+Support: partial
+Checked: 2026-12-26
+Status: ai-checked
 
 ### CCARF-R-008
 Domain: Agentic Architecture & Orchestration
@@ -89,6 +117,10 @@ C. A checking subagent that the agent is told to consult whenever it has doubts 
 D. A system prompt stating the threshold twice
 Answer: A
 Why: Only a check before execution prevents the action. Prompts and optional checks are probabilistic, and logging afterwards records the violation without stopping it.
+Source: https://code.claude.com/docs/en/hooks-guide, section "Structured JSON output"
+Support: direct
+Checked: 2026-12-26
+Status: ai-checked
 
 ### CCARF-R-009
 Domain: Agentic Architecture & Orchestration
@@ -100,6 +132,10 @@ C. Listing the verification tool before the close tool
 D. Code that rejects the close call unless the verification result for that customer is recorded
 Answer: D
 Why: State held and checked by code is deterministic. Memory in the prompt, tool order and customer claims are not proof.
+Source: https://code.claude.com/docs/en/hooks-guide, section "Automate actions with hooks"
+Support: partial
+Checked: 2026-12-26
+Status: ai-checked
 
 ### CCARF-R-010
 Domain: Agentic Architecture & Orchestration
@@ -111,6 +147,10 @@ C. Map the structure and the critical paths, then propose a prioritised plan
 D. Rewrite the module with the most lines
 Answer: C
 Why: Open-ended work starts with understanding and priorities. The others change code before knowing what matters.
+Source: https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1798161298/Claude_Certified_Architect_-_Foundations_Exam_Guide_v1.2.pdf, task statement 1.6
+Support: exam-guide
+Checked: 2026-12-26
+Status: ai-checked
 
 ### CCARF-R-011
 Domain: Agentic Architecture & Orchestration
@@ -122,6 +162,10 @@ C. A chain gives each stage so little context that it cannot be distracted by th
 D. The steps are known in advance, so a chain is more predictable and easier to test
 Answer: D
 Why: Use adaptive decomposition only when the path depends on discoveries. Agents can call many tools, validation is still needed and starving stages is not a benefit.
+Source: https://www.anthropic.com/research/building-effective-agents, section "Workflow: Prompt chaining"
+Support: partial
+Checked: 2026-12-26
+Status: ai-checked
 
 ### CCARF-R-012
 Domain: Agentic Architecture & Orchestration
@@ -133,6 +177,10 @@ C. Abandon the whole task and report failure
 D. Add a subtask to mock the dependency before writing those tests, and revise the plan
 Answer: D
 Why: Plans change with findings. Ignoring the dependency risks real calls, one dependency does not end the task and discarding knowledge wastes work.
+Source: https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1798161298/Claude_Certified_Architect_-_Foundations_Exam_Guide_v1.2.pdf, task statement 1.6
+Support: exam-guide
+Checked: 2026-12-26
+Status: ai-checked
 
 ### CCARF-R-013
 Domain: Agentic Architecture & Orchestration
@@ -144,6 +192,10 @@ C. Explore it in the same session and ask to forget it afterwards
 D. Ask the model to delete the dead-end messages from its memory once the attempt has been judged
 Answer: A
 Why: A fork isolates the experiment. A request to forget does not remove history, starting over loses the investigation and the model cannot delete its own context.
+Source: https://code.claude.com/docs/en/agent-sdk/sessions, section "Continue, resume, and fork"
+Support: direct
+Checked: 2026-12-26
+Status: ai-checked
 
 ### CCARF-R-014
 Domain: Agentic Architecture & Orchestration
@@ -155,6 +207,10 @@ C. Fork it so the old results become fresh
 D. Start a new session with a concise summary of the conclusions that still hold
 Answer: D
 Why: A clean start with curated facts avoids stale data. Relying on or replaying old results is error-prone, and a fork copies the same stale context.
+Source: https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1798161298/Claude_Certified_Architect_-_Foundations_Exam_Guide_v1.2.pdf, task statement 1.7
+Support: exam-guide
+Checked: 2026-12-26
+Status: ai-checked
 
 ### CCARF-R-015
 Domain: Agentic Architecture & Orchestration
@@ -166,6 +222,10 @@ C. Resolve the reset and escalate the legal part with a clear summary
 D. Handle both, giving the best legal opinion available and noting that it is not binding
 Answer: C
 Why: Each item is treated by its own rule. Escalating everything delays easy help, giving legal opinions breaks policy and ignoring an issue fails the customer.
+Source: https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1798161298/Claude_Certified_Architect_-_Foundations_Exam_Guide_v1.2.pdf, task statement 1.4
+Support: exam-guide
+Checked: 2026-12-26
+Status: ai-checked
 
 ### CCARF-R-016
 Domain: Tool Design & MCP Integration
@@ -177,6 +237,10 @@ C. Add a third tool that chooses between the two
 D. Remove both descriptions so that the model has to decide from the two tool names alone
 Answer: A
 Why: Clear names and contracts remove the overlap. "Either" keeps the bug, no description is worse and a router tool adds another choice.
+Source: https://www.anthropic.com/engineering/writing-tools-for-agents, section "Writing effective tools for agents — with agents"
+Support: partial
+Checked: 2026-12-26
+Status: ai-checked
 
 ### CCARF-R-017
 Domain: Tool Design & MCP Integration
@@ -188,6 +252,10 @@ C. Opening hours are stored in the customer record
 D. The tool description is too short to be used at all
 Answer: A
 Why: Prompt wording can steer tool use unintentionally. The tool is clearly being used, tool calls are optional by default and nothing suggests hours are customer data.
+Source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices, section "Tool usage"
+Support: partial
+Checked: 2026-12-26
+Status: ai-checked
 
 ### CCARF-R-018
 Domain: Tool Design & MCP Integration
@@ -199,6 +267,10 @@ C. An error marked as retryable
 D. A permission error
 Answer: A
 Why: No matches is a valid answer. Reporting it as an error makes the agent retry or escalate for nothing.
+Source: https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1798161298/Claude_Certified_Architect_-_Foundations_Exam_Guide_v1.2.pdf, task statement 2.2
+Support: exam-guide
+Checked: 2026-12-26
+Status: ai-checked
 
 ### CCARF-R-019
 Domain: Tool Design & MCP Integration
@@ -210,6 +282,10 @@ C. Retry forever inside the subagent
 D. Return an empty result marked as success so that the coordinator can carry on without delay
 Answer: A
 Why: Local recovery handles transient faults without noise, and bounded retries end in an informative report. The others waste resources, lose work or hide the failure.
+Source: https://www.anthropic.com/engineering/built-multi-agent-research-system, section "Production reliability and engineering challenges"
+Support: partial
+Checked: 2026-12-26
+Status: ai-checked
 
 ### CCARF-R-020
 Domain: Tool Design & MCP Integration
@@ -221,6 +297,10 @@ C. "Bad request"
 D. A transient error asking the agent to wait a short while and then retry the very same call
 Answer: B
 Why: The agent can fix its input if told what is wrong. A vague message gives no clue, waiting does not fix format and the operation is not forbidden.
+Source: https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls, section "Handling errors with is_error"
+Support: partial
+Checked: 2026-12-26
+Status: ai-checked
 
 ### CCARF-R-021
 Domain: Tool Design & MCP Integration
@@ -232,6 +312,10 @@ C. Glob for files whose names contain the function name and read each of those f
 D. Read every file in the repository from the top until no new uses seem to appear
 Answer: B
 Why: Aliases hide uses from a single search. Glob matches names of files, not calls, and reading everything exhausts context without a clear stopping point.
+Source: https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1798161298/Claude_Certified_Architect_-_Foundations_Exam_Guide_v1.2.pdf, task statement 2.5
+Support: exam-guide
+Checked: 2026-12-26
+Status: ai-checked
 
 ### CCARF-R-022
 Domain: Tool Design & MCP Integration
@@ -243,6 +327,10 @@ C. Tool choice "none"
 D. Forcing one named extraction tool
 Answer: A
 Why: "any" requires a tool call and leaves the selection open. "auto" allows text, "none" forbids tools and forcing a name removes the choice.
+Source: https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools, section "Forcing tool use"
+Support: direct
+Checked: 2026-12-26
+Status: ai-checked
 
 ### CCARF-R-023
 Domain: Tool Design & MCP Integration
@@ -250,10 +338,14 @@ Objective: 2.4
 Q: A developer wants to try an experimental MCP server without affecting teammates. Where should it be configured?
 A. In the project's CLAUDE.md, with a note saying that the server is only experimental
 B. In the project's .mcp.json
-C. In their user-level configuration, ~/.claude.json
+C. In their own ~/.claude.json, which is not shared
 D. In the repository's CI workflow
 Answer: C
-Why: User scope is personal. Project files and CI affect others, and CLAUDE.md does not configure servers.
+Why: Both local scope (the default, suggested for experiments) and user scope are stored in that private file. Project files and CI affect others, and CLAUDE.md does not configure servers.
+Source: https://code.claude.com/docs/en/mcp, section "Local scope"
+Support: direct
+Checked: 2026-12-26
+Status: ai-checked
 
 ### CCARF-R-024
 Domain: Tool Design & MCP Integration
@@ -265,6 +357,10 @@ C. Delete the built-in tools from the computer
 D. Connect the same MCP server a second time so its tools appear more often in the list
 Answer: B
 Why: The model chooses by description. Removing built-ins is not needed or sensible, a duplicate connection adds noise and a shorter description gives less reason to choose it.
+Source: https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools, section "Best practices for tool definitions"
+Support: partial
+Checked: 2026-12-26
+Status: ai-checked
 
 ### CCARF-R-025
 Domain: Tool Design & MCP Integration
@@ -276,6 +372,10 @@ C. Edit with a wildcard
 D. Grep for the word "test" in files
 Answer: B
 Why: Glob matches paths by pattern. Grep searches contents, Read opens files and Edit changes them.
+Source: https://code.claude.com/docs/en/tools-reference, section "Tools reference"
+Support: direct
+Checked: 2026-12-26
+Status: ai-checked
 
 ### CCARF-R-026
 Domain: Tool Design & MCP Integration
@@ -287,6 +387,10 @@ C. Read only the names of the files and folders and infer the behaviour of the f
 D. Read every file before asking any question
 Answer: B
 Why: Incremental discovery loads what matters. Reading everything exhausts context, and names or output alone do not show how code works.
+Source: https://code.claude.com/docs/en/common-workflows, section "Find relevant code"
+Support: partial
+Checked: 2026-12-26
+Status: ai-checked
 
 ### CCARF-R-027
 Domain: Claude Code Configuration & Workflows
@@ -298,6 +402,10 @@ C. Delete everything except the first section and let Claude infer the other con
 D. Split it into topic files under .claude/rules/ or imported files
 Answer: D
 Why: Modular topic files are easier to maintain. Deleting loses conventions, home folders stop sharing and commands are not how standing rules load.
+Source: https://code.claude.com/docs/en/memory, section "Organize rules with .claude/rules/"
+Support: direct
+Checked: 2026-12-26
+Status: ai-checked
 
 ### CCARF-R-028
 Domain: Claude Code Configuration & Workflows
@@ -309,6 +417,10 @@ C. Paste the same text into each file
 D. Store the standards in a wiki that is not in the repository
 Answer: A
 Why: Imports reuse one source selectively. Copies drift, a monolith loads everything and an external page is not loaded.
+Source: https://code.claude.com/docs/en/memory, section "Import additional files"
+Support: direct
+Checked: 2026-12-26
+Status: ai-checked
 
 ### CCARF-R-029
 Domain: Claude Code Configuration & Workflows
@@ -320,6 +432,10 @@ C. A rule file with paths matching the Terraform files
 D. A note in the README
 Answer: C
 Why: Path frontmatter loads the rule only for matching files. A root file loads always, a README is not an instruction file and a user file is not shared.
+Source: https://code.claude.com/docs/en/memory, section "Organize rules with .claude/rules/"
+Support: direct
+Checked: 2026-12-26
+Status: ai-checked
 
 ### CCARF-R-030
 Domain: Claude Code Configuration & Workflows
@@ -331,6 +447,10 @@ C. Put the stricter variant in the project's CLAUDE.md with a note that only the
 D. Edit the shared skill and never pull again
 Answer: B
 Why: A personal skill with its own name stays private and distinct. Editing shared files affects others or diverges the clone, and CLAUDE.md is shared too.
+Source: https://code.claude.com/docs/en/skills, section "Resolve skills that share a name"
+Support: partial
+Checked: 2026-12-26
+Status: ai-checked
 
 ### CCARF-R-031
 Domain: Claude Code Configuration & Workflows
@@ -342,6 +462,10 @@ C. paths
 D. argument-hint
 Answer: D
 Why: argument-hint shows the expected argument. context controls where the skill runs, allowed-tools concerns tool permission and paths scopes when something applies.
+Source: https://code.claude.com/docs/en/skills, section "Frontmatter reference"
+Support: direct
+Checked: 2026-12-26
+Status: ai-checked
 
 ### CCARF-R-032
 Domain: Claude Code Configuration & Workflows
@@ -353,6 +477,10 @@ C. It is denied, because deny rules are evaluated before allow rules
 D. It runs, because allow rules win over deny rules
 Answer: C
 Why: Deny is checked first. Breadth and typing order do not let an allow override a matching deny.
+Source: https://code.claude.com/docs/en/permissions, section "Manage permissions"
+Support: direct
+Checked: 2026-12-26
+Status: ai-checked
 
 ### CCARF-R-033
 Domain: Claude Code Configuration & Workflows
@@ -364,6 +492,10 @@ C. Direct execution on all files in one turn
 D. Plan mode with exploration delegated to a subagent that returns a summary, then execution of the approved plan
 Answer: D
 Why: Planning covers the design risk and delegation protects context. Jumping in risks rework, loading everything exhausts context and editing blind gives no overall design.
+Source: https://code.claude.com/docs/en/agent-sdk/subagents, section "Benefits of using subagents"
+Support: partial
+Checked: 2026-12-26
+Status: ai-checked
 
 ### CCARF-R-034
 Domain: Claude Code Configuration & Workflows
@@ -375,6 +507,10 @@ C. Write tests with expected results first and feed back the failures
 D. Ask Claude whether it thinks the code is correct
 Answer: C
 Why: Failing tests are concrete and repeatable. A vague complaint, random rewrites and self-assessment do not say what is wrong.
+Source: https://code.claude.com/docs/en/best-practices, section "Write a specific prompt"
+Support: direct
+Checked: 2026-12-26
+Status: ai-checked
 
 ### CCARF-R-035
 Domain: Claude Code Configuration & Workflows
@@ -386,6 +522,10 @@ C. Together in one detailed message
 D. In three separate new sessions
 Answer: C
 Why: Interdependent problems are best solved with the whole picture. Sequential or separate fixes undo each other, and reporting one leaves the rest.
+Source: https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1798161298/Claude_Certified_Architect_-_Foundations_Exam_Guide_v1.2.pdf, task statement 3.5
+Support: exam-guide
+Checked: 2026-12-26
+Status: ai-checked
 
 ### CCARF-R-036
 Domain: Claude Code Configuration & Workflows
@@ -397,6 +537,10 @@ C. A shorter diff, with some of the previously reviewed files removed from what 
 D. A request to write fewer comments
 Answer: A
 Why: Knowing what was reported prevents duplicates. Removing files hides issues, a vague request drops good findings and a blank session repeats everything.
+Source: https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1798161298/Claude_Certified_Architect_-_Foundations_Exam_Guide_v1.2.pdf, task statement 3.6
+Support: exam-guide
+Checked: 2026-12-26
+Status: ai-checked
 
 ### CCARF-R-037
 Domain: Claude Code Configuration & Workflows
@@ -408,6 +552,10 @@ C. In CLAUDE.md, which every session in the repository loads
 D. In a developer's ~/.claude/CLAUDE.md on their own machine
 Answer: B
 Why: REVIEW.md scopes what review flags and skips. CLAUDE.md affects all work, a user file is not shared and comments are not configuration.
+Source: https://code.claude.com/docs/en/code-review-customize, section "Customize Code Review"
+Support: direct
+Checked: 2026-12-26
+Status: ai-checked
 
 ### CCARF-R-038
 Domain: Claude Code Configuration & Workflows
@@ -419,6 +567,10 @@ C. --output-format and --json-schema
 D. --resume and --fork-session
 Answer: B
 Why: The first pair limits turns and spend. The others manage sessions, output shape and prompts.
+Source: https://code.claude.com/docs/en/cli-reference, section "CLI flags"
+Support: direct
+Checked: 2026-12-26
+Status: ai-checked
 
 ### CCARF-R-039
 Domain: Prompt Engineering & Structured Output
@@ -430,6 +582,10 @@ C. Check all of the comments very carefully and thoroughly, looking for any poss
 D. Flag a comment only when it describes behaviour that contradicts the code, ignoring style and wording
 Answer: D
 Why: An explicit, testable criterion narrows the judgement. Care, certainty and personas leave "accurate" undefined.
+Source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices, section "Be clear and direct"
+Support: partial
+Checked: 2026-12-26
+Status: ai-checked
 
 ### CCARF-R-040
 Domain: Prompt Engineering & Structured Output
@@ -441,6 +597,10 @@ C. Using only two levels named high and low, with no definitions
 D. Asking for a severity score from 1 to 100
 Answer: A
 Why: Shared definitions and examples anchor the scale. Fewer or more levels without meaning, and a plea for consistency, do not.
+Source: https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1798161298/Claude_Certified_Architect_-_Foundations_Exam_Guide_v1.2.pdf, task statement 4.1
+Support: exam-guide
+Checked: 2026-12-26
+Status: ai-checked
 
 ### CCARF-R-041
 Domain: Prompt Engineering & Structured Output
@@ -452,6 +612,10 @@ C. A few examples of ambiguous requests with the right action and the reason
 D. An instruction to use good judgement
 Answer: C
 Why: Targeted examples with reasoning teach how to decide. Word lists and "good judgement" do not, and dumping transcripts floods context without a clear lesson.
+Source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices, section "Use examples effectively"
+Support: partial
+Checked: 2026-12-26
+Status: ai-checked
 
 ### CCARF-R-042
 Domain: Prompt Engineering & Structured Output
@@ -463,6 +627,10 @@ C. Add "return only JSON" in capital letters
 D. Ask the model to apologise when it adds text
 Answer: B
 Why: Schema-based output removes the free-text path. Emphasis is probabilistic, stripping breaks on braces in prose and apologies are still extra text.
+Source: https://platform.claude.com/docs/en/build-with-claude/structured-outputs, section "When to use structured outputs"
+Support: direct
+Checked: 2026-12-26
+Status: ai-checked
 
 ### CCARF-R-043
 Domain: Prompt Engineering & Structured Output
@@ -474,6 +642,10 @@ C. A request to copy the source text exactly into the number and date fields, un
 D. Explicit normalisation rules, such as ISO dates and a numeric amount with currency code
 Answer: D
 Why: Schemas fix types, not conventions. Copying raw text into numeric fields fails, strictness does not normalise meaning and more required fields are unrelated.
+Source: https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/increase-consistency, section "Specify the output format you want"
+Support: partial
+Checked: 2026-12-26
+Status: ai-checked
 
 ### CCARF-R-044
 Domain: Prompt Engineering & Structured Output
@@ -485,6 +657,10 @@ C. Extract only the computed total
 D. Extract only the stated total and trust it
 Answer: A
 Why: Recording both preserves evidence of the conflict. Choosing one hides it and altering lines falsifies data.
+Source: https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1798161298/Claude_Certified_Architect_-_Foundations_Exam_Guide_v1.2.pdf, task statement 4.4
+Support: exam-guide
+Checked: 2026-12-26
+Status: ai-checked
 
 ### CCARF-R-045
 Domain: Prompt Engineering & Structured Output
@@ -496,6 +672,10 @@ C. A longer explanation in free prose
 D. The time of day of the run
 Answer: A
 Why: Tracking the trigger pattern lets dismissals be grouped and criteria fixed. File names, timestamps and prose are hard to aggregate by cause.
+Source: https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1798161298/Claude_Certified_Architect_-_Foundations_Exam_Guide_v1.2.pdf, task statement 4.4
+Support: exam-guide
+Checked: 2026-12-26
+Status: ai-checked
 
 ### CCARF-R-046
 Domain: Prompt Engineering & Structured Output
@@ -507,6 +687,10 @@ C. A single request containing all files
 D. Message Batches, submitted early enough to allow for the processing window
 Answer: D
 Why: The work is not urgent and batches are cheaper, but may take up to 24 hours. Morning synchronous calls cost more, one request cannot hold thousands of files and one hour is not a safe margin.
+Source: https://platform.claude.com/docs/en/build-with-claude/batch-processing, section "Batch limitations"
+Support: direct
+Checked: 2026-12-26
+Status: ai-checked
 
 ### CCARF-R-047
 Domain: Prompt Engineering & Structured Output
@@ -518,6 +702,10 @@ C. 6 hours
 D. 30 hours
 Answer: C
 Why: 30 minus 24 leaves 6 hours of waiting. Longer waits can miss the deadline.
+Source: https://platform.claude.com/docs/en/build-with-claude/batch-processing, section "Batch limitations"
+Support: partial
+Checked: 2026-12-26
+Status: ai-checked
 
 ### CCARF-R-048
 Domain: Prompt Engineering & Structured Output
@@ -529,6 +717,10 @@ C. Test with a single easy document
 D. Refine the prompt on a representative sample and check the results
 Answer: D
 Why: A representative sample finds problems cheaply. A full run risks paying twice, one easy case proves little and mixed prompts give inconsistent data.
+Source: https://platform.claude.com/docs/en/build-with-claude/batch-processing, section "Best practices for effective batching"
+Support: partial
+Checked: 2026-12-26
+Status: ai-checked
 
 ### CCARF-R-049
 Domain: Prompt Engineering & Structured Output
@@ -540,6 +732,10 @@ C. Generating the query twice in one conversation
 D. The same conversation, asked afterwards "are you sure this query has no subtle errors?"
 Answer: B
 Why: An independent reviewer is not anchored on the author's reasoning. The other options keep the same context.
+Source: https://code.claude.com/docs/en/best-practices, section "Give Claude a check to run"
+Support: direct
+Checked: 2026-12-26
+Status: ai-checked
 
 ### CCARF-R-050
 Domain: Context Management & Reliability
@@ -551,6 +747,10 @@ C. MCP tools keep their results in the window even when they were never called
 D. The definitions of all the tools, sent with every request, take up much of the window
 Answer: D
 Why: Names, descriptions and schemas consume context on each request, so expose only what the task needs. The other mechanisms do not exist.
+Source: https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool
+Support: direct
+Checked: 2026-12-26
+Status: ai-checked
 
 ### CCARF-R-051
 Domain: Context Management & Reliability
@@ -562,6 +762,10 @@ C. Raise the threshold to 0.99 for all fields and skip review for everything abo
 D. Calibrate the review thresholds for each field against a labelled validation set
 Answer: D
 Why: Raw scores are not probabilities until checked against labels. A higher guess, a plea or an average does not measure real error rates.
+Source: https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1798161298/Claude_Certified_Architect_-_Foundations_Exam_Guide_v1.2.pdf, task statement 5.5
+Support: exam-guide
+Checked: 2026-12-26
+Status: ai-checked
 
 ### CCARF-R-052
 Domain: Context Management & Reliability
@@ -573,6 +777,10 @@ C. The model's own confidence on a scale of 1 to 10
 D. An explicit request for a human, gaps or exceptions in policy and inability to make progress
 Answer: D
 Why: Mood, self-confidence and length do not measure case complexity; the listed triggers do.
+Source: https://platform.claude.com/docs/en/about-claude/use-case-guides/customer-support-chat, section "Establish success criteria"
+Support: partial
+Checked: 2026-12-26
+Status: ai-checked
 
 ### CCARF-R-053
 Domain: Context Management & Reliability
@@ -584,6 +792,10 @@ C. Acknowledge the frustration and offer the replacement, escalating if they the
 D. Keep refusing escalation even if they ask repeatedly
 Answer: C
 Why: Dissatisfaction is not a request for a human. Solve within authority, and respect the request if it comes.
+Source: https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1798161298/Claude_Certified_Architect_-_Foundations_Exam_Guide_v1.2.pdf, task statement 5.2
+Support: exam-guide
+Checked: 2026-12-26
+Status: ai-checked
 
 ### CCARF-R-054
 Domain: Context Management & Reliability
@@ -595,6 +807,10 @@ C. Remove the figures from the report and link to the original documents instead
 D. Write longer paragraphs that repeat each number with more surrounding context
 Answer: B
 Why: Format should follow content. Uniform bullets or longer prose keep comparison hard, and removing figures loses the substance.
+Source: https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1798161298/Claude_Certified_Architect_-_Foundations_Exam_Guide_v1.2.pdf, task statement 5.6
+Support: exam-guide
+Checked: 2026-12-26
+Status: ai-checked
 
 ### CCARF-R-055
 Domain: Context Management & Reliability
@@ -606,6 +822,10 @@ C. Deliver the report and state clearly which area is incomplete and why
 D. Deliver nothing until all sources work
 Answer: C
 Why: Coverage notes keep the report useful and honest. Silent omission or filling misleads, and delivering nothing wastes the other three areas.
+Source: https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations, section "Basic hallucination minimization strategies"
+Support: partial
+Checked: 2026-12-26
+Status: ai-checked
 
 ### CCARF-R-056
 Domain: Context Management & Reliability
@@ -617,6 +837,10 @@ C. Keep the higher one
 D. Average them to 10%
 Answer: A
 Why: Preserving attribution lets the reader judge. Averaging invents a figure and choosing one hides a conflict.
+Source: https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1798161298/Claude_Certified_Architect_-_Foundations_Exam_Guide_v1.2.pdf, task statement 5.6
+Support: exam-guide
+Checked: 2026-12-26
+Status: ai-checked
 
 ### CCARF-R-057
 Domain: Context Management & Reliability
@@ -628,6 +852,10 @@ C. Compact the conversation, noting that exact details may be lost, so write cri
 D. Keep going, since old output is dropped without any effect
 Answer: C
 Why: /compact summarises, so precision can be lost. It is not exact, output does not vanish harmlessly and repository history is not context.
+Source: https://code.claude.com/docs/en/how-claude-code-works, section "The context window"
+Support: direct
+Checked: 2026-12-26
+Status: ai-checked
 
 ### CCARF-R-058
 Domain: Context Management & Reliability
@@ -639,6 +867,10 @@ C. Keeping everything only in the coordinator's context
 D. Each agent saves its state to known files and the coordinator reads a manifest on restart
 Answer: D
 Why: Persisted state survives a crash. Context and model memory are lost with the process, and restarting repeats the work.
+Source: https://www.anthropic.com/engineering/built-multi-agent-research-system, section "Production reliability and engineering challenges"
+Support: partial
+Checked: 2026-12-26
+Status: ai-checked
 
 ### CCARF-R-059
 Domain: Agentic Architecture & Orchestration
@@ -650,6 +882,10 @@ C. Silently return success so that the conversation is not interrupted
 D. Lower the refund to the limit and let the call go through unnoticed
 Answer: B
 Why: Blocking should redirect to the right workflow. Faking success lies, changing the amount acts without approval and ending the session abandons the customer.
+Source: https://code.claude.com/docs/en/hooks-guide, section "Structured JSON output"
+Support: partial
+Checked: 2026-12-26
+Status: ai-checked
 
 ### CCARF-R-060
 Domain: Prompt Engineering & Structured Output
@@ -661,3 +897,7 @@ C. Allow null for the field and instruct that it is used when the sheet says not
 D. Keep the field required and reject every record whose value happens to be 12
 Answer: C
 Why: A required number invites a plausible guess. Rejecting 12 discards true values, a documented default stores invented data and examples that always contain the value reinforce the habit.
+Source: https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1798161298/Claude_Certified_Architect_-_Foundations_Exam_Guide_v1.2.pdf, task statement 4.3
+Support: exam-guide
+Checked: 2026-12-26
+Status: ai-checked

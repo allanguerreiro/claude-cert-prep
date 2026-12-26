@@ -56,7 +56,7 @@ Ambiente: VS Code com GitHub Copilot Free.
 4. Uso por uma semana.
 
 ## Em aberto
-- Revisão das 120 questões por uma pessoa, e conferência com a documentação oficial.
+- Revisão das 120 questões do CCAR-F por uma pessoa, começando pelas de `Support: exam-guide` e `partial`.
 - Agrupar o simulado em 4 dos 6 cenários, como na prova.
 - Antes de criar banco para os outros quatro exames: os guias dizem que cada item informa quantas respostas marcar (o do CCDV-P cita múltiplas respostas), com 70 itens, 60 pontuados. Ajustar o formato das questões e do simulado.
 - Assistir aos vídeos por domínio.
