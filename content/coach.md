@@ -17,6 +17,9 @@ Every cert-* skill reads this first.
 ## Exam status
 An exam has a bank when `content/questions/<exam code>/` holds its study and reserved files. Without one it is **in preparation**: study it with exercises you write, and give no grade and no readiness.
 
+## Scoring
+A question with `Select: 2` is correct only when both chosen letters match; there is no partial credit. This is the project's rule, not a confirmed exam rule.
+
 ## Fresh questions and variations
 A question is **revealed** once the learner has seen its answer. `log.md` records revealed ids. When the reserved mock needs a revealed question, write a **variation**: a new scenario that needs the same knowledge, id `<original>-v1`, `-v2`. It counts like a bank question.
 

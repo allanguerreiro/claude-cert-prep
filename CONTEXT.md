@@ -33,7 +33,7 @@ A parte do exame que pertence a um domínio.
 _Avoid_: porcentagem do domínio
 
 **Questão** (question):
-Um item do banco, com um domínio, uma resposta correta e a explicação.
+Um item do banco, com um domínio, uma ou duas respostas corretas e a explicação.
 _Avoid_: pergunta
 
 **Simulado** (mock exam):

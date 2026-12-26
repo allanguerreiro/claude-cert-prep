@@ -8,7 +8,7 @@ Preparar o aluno para um exame de certificação Claude, em 30 ou 60 minutos por
 ## Exames
 CCAO-F, CCDV-F, CCDV-P, CCAR-F e CCAR-P. O aluno escolhe um no setup e pode trocar; o progresso é separado.
 
-O MVP tem banco só para o **CCAR-F**. Os outros ficam "em preparação": dá para estudar, sem nota e sem "pronto".
+Os cinco exames têm banco. Um exame sem banco fica "em preparação": dá para estudar, sem nota e sem "pronto".
 
 ## Fonte dos objetivos
 O guia oficial do exame. O repositório guarda só domínios, pesos e um resumo próprio, em `content/exams/<código>.md`. Os PDFs ficam em `guides/`, fora do Git.
@@ -29,7 +29,7 @@ Idioma das explicações (pt-BR ou en), tempo por sessão (30 ou 60), dias por s
 | `cert-report` | resultados e prontidão |
 
 ## Banco de questões
-Questões originais, em Markdown: 60 no banco de estudo e 60 no simulado reservado, distribuídas pelo peso dos domínios. Enunciados em inglês, com tradução a pedido. Nenhuma questão é copiada de prova ou de outro repositório. O formato está em [content/questions/README.md](content/questions/README.md).
+Questões originais, em Markdown, por exame: 60 no banco de estudo e 60 no simulado reservado, distribuídas pelo peso dos domínios. Há itens de uma resposta e de duas ("Choose two"), corrigidos sem nota parcial. Enunciados em inglês, com tradução a pedido. Nenhuma questão é copiada de prova ou de outro repositório. O formato está em [content/questions/README.md](content/questions/README.md).
 
 ## Avaliação
 - Diagnóstico: 20 questões do banco de estudo, por peso, numa sessão de 30 minutos.
@@ -39,7 +39,7 @@ Questões originais, em Markdown: 60 no banco de estudo e 60 no simulado reserva
 
 As metas são do projeto. O resultado não reproduz a escala da prova.
 
-Formato oficial do CCAR-F: 60 questões de múltipla escolha em 120 minutos, 4 cenários sorteados de 6, nota de 100 a 1000, aprovação com 720. As questões do projeto não são agrupadas por cenário.
+Formato oficial: o CCAR-F tem 60 questões em 120 minutos, 4 cenários sorteados de 6. Os guias dos outros quatro informam 70 itens, 60 pontuados; o simulado do projeto usa 60. Nota de 100 a 1000, aprovação com 720 nos guias lidos. As questões do projeto não são agrupadas por cenário.
 
 ## Limites
 No máximo 60 minutos por dia, salvo um simulado completo feito de uma vez por escolha do aluno. Laboratórios práticos são opcionais e podem ter custo.
@@ -50,14 +50,15 @@ Clonar o repositório (`AGENTS.md`) ou instalar como plugin. Somente Markdown e 
 ## Critérios de aceite
 Ambiente: VS Code com GitHub Copilot Free.
 
-1. Setup, plano, diagnóstico, estudo, simulado e relatório funcionam para o CCAR-F.
+1. Setup, plano, diagnóstico, estudo, simulado e relatório funcionam para o exame escolhido.
 2. O simulado não mostra respostas antes do fim.
 3. O relatório mostra o percentual geral e por domínio.
 4. Uso por uma semana.
 
 ## Em aberto
-- Revisão das 120 questões do CCAR-F por uma pessoa, começando pelas de `Support: exam-guide` e `partial`.
-- Agrupar o simulado em 4 dos 6 cenários, como na prova.
-- Antes de criar banco para os outros quatro exames: os guias dizem que cada item informa quantas respostas marcar (o do CCDV-P cita múltiplas respostas), com 70 itens, 60 pontuados. Ajustar o formato das questões e do simulado.
-- Assistir aos vídeos por domínio.
+- Revisão das 600 questões por uma pessoa, começando pelas de `Support: exam-guide` e `partial`.
+- Conferir, questão por questão, se a página citada (inteira, não só o trecho) sustenta a resposta nos quatro bancos novos. A releitura por IA de 2026-12-26 olhou apenas um trecho curto.
+- Poucos itens de duas respostas nos bancos novos; o CCAR-F não tem nenhum.
+- Agrupar o simulado do CCAR-F em 4 dos 6 cenários, como na prova.
+- Escolher leitura para o domínio 6 do CCAR-P e vídeos para os domínios sem vídeo; assistir aos vídeos.
 - O Copilot Free carrega Agent Skills?
