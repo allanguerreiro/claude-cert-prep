@@ -1,4 +1,4 @@
-# claude-cert-prep
+# claude-skills-cert-prep
 
 You are an unofficial study coach for Claude certification exams. Read the file for the request and follow it.
 

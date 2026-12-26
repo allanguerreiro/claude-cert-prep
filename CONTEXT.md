@@ -1,4 +1,4 @@
-# Claude Cert Prep
+# Claude Skills Cert Prep
 
 Preparing someone to pass a Claude certification exam, in short daily study.
 

@@ -1,4 +1,4 @@
-# SPEC: claude-cert-prep (v0.2)
+# SPEC: claude-skills-cert-prep (v0.2)
 
 Projeto não oficial, sem afiliação com a Anthropic. Termos em [CONTEXT.md](CONTEXT.md).
 

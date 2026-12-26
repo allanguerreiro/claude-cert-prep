@@ -1,4 +1,4 @@
-# claude-cert-prep
+# claude-skills-cert-prep
 
 [Português](#português) · [English](#english)
 
